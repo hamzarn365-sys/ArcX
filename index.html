@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARC-X | Artificial Intelligence</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+</head>
+
+<body>
+
+<div class="scanlines"></div>
+
+<!-- SIGN IN SCREEN -->
+<section id="authScreen" class="auth-screen">
+
+    <div class="auth-card">
+
+        <div class="mini-reactor"></div>
+
+        <p class="eyebrow">PERSONAL INTELLIGENCE SYSTEM</p>
+
+        <h1>ARC<span>-X</span></h1>
+
+        <p class="muted">Your world. Your intelligence.</p>
+
+        <div class="auth-tabs">
+            <button id="loginTab" class="tab active">SIGN IN</button>
+            <button id="registerTab" class="tab">REGISTER</button>
+        </div>
+
+        <form id="emailForm">
+
+            <label>EMAIL ADDRESS</label>
+            <input id="email" type="email"
+                   placeholder="Enter your email" required>
+
+            <label>PASSWORD</label>
+            <input id="password" type="password"
+                   placeholder="Enter password"
+                   minlength="6" required>
+
+            <button class="primary-btn" type="submit"
+                    id="emailSubmit">SIGN IN</button>
+
+        </form>
+
+        <div class="or">OR</div>
+
+        <button id="googleBtn" class="google-btn">
+            <b>G</b> Continue with Google
+        </button>
+
+        <button id="guestBtn" class="guest-btn">
+            CONTINUE AS GUEST →
+        </button>
+
+        <p id="authMessage" class="status-message"></p>
+
+        <p class="tiny-note">
+            Secured authentication powered by Firebase.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- MAIN AI INTERFACE -->
+<main id="appScreen" class="app-screen hidden">
+
+    <header class="topbar">
+
+        <div class="brand">
+            <span class="brand-mark">◉</span>
+            ARC-X
+            <small>PERSONAL AI</small>
+        </div>
+
+        <div class="top-status">
+            <span class="live-dot"></span>
+            SYSTEM ONLINE
+            <span id="clock">00:00:00</span>
+        </div>
+
+        <div class="account-area">
+            <span id="userLabel">GUEST</span>
+            <button id="signOutBtn" class="small-outline">
+                SIGN OUT
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- MODES -->
+    <nav class="modebar">
+
+        <button class="mode-btn active" data-mode="fun">
+            FUN MODE
+        </button>
+
+        <button class="mode-btn" data-mode="extreme">
+            EXTREME MODE
+        </button>
+
+        <span id="modeNote">
+            CYAN CORE · NORMAL OPERATION
+        </span>
+
+    </nav>
+
+
+    <!-- DASHBOARD -->
+    <section class="dashboard">
+
+        <!-- LEFT PANEL -->
+        <aside class="side-panel">
+
+            <div class="panel-title">SYSTEM STATUS</div>
+
+            <div class="metric">
+                <span>AI CORE</span>
+                <b id="aiStatus">CHECKING</b>
+            </div>
+
+            <div class="metric">
+                <span>WEB SEARCH</span>
+                <b id="webStatus">CHECKING</b>
+            </div>
+
+            <div class="metric">
+                <span>IMAGE ENGINE</span>
+                <b id="imageStatus">CHECKING</b>
+            </div>
+
+            <div class="meter"><i></i></div>
+
+            <div class="panel-title spaced">QUICK ACTIONS</div>
+
+            <button class="side-action" id="newChatBtn">
+                + NEW CHAT
+            </button>
+
+            <button class="side-action" id="imageBtn">
+                ▧ GENERATE IMAGE
+            </button>
+
+            <button class="side-action" id="webToggle">
+                ◎ WEB SEARCH: OFF
+            </button>
+
+            <div class="panel-title spaced">MEMORY</div>
+
+            <p id="memoryLabel" class="small-copy">
+                Local memory active.
+            </p>
+
+            <button class="side-action" id="clearMemoryBtn">
+                CLEAR LOCAL CHAT
+            </button>
+
+        </aside>
+
+
+        <!-- CENTRAL REACTOR -->
+        <section class="core-area">
+
+            <div class="core-caption">
+                <span>ARC-X NEURAL CORE</span>
+                <span id="coreMode">FUN / READY</span>
+            </div>
+
+            <div class="reactor-wrap" id="reactor">
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="orbit orbit-three"></div>
+
+                <div class="tick-ring"></div>
+                <div class="energy-ring"></div>
+                <div class="inner-ring"></div>
+
+                <div class="core-center">
+
+                    <div class="core-symbol">A</div>
+
+                    <span>ARC-X</span>
+
+                    <small>ONLINE</small>
+
+                </div>
+
+                <div class="orbit-dot dot-a"></div>
+                <div class="orbit-dot dot-b"></div>
+                <div class="orbit-dot dot-c"></div>
+                <div class="orbit-dot dot-d"></div>
+
+            </div>
+
+            <div class="core-footer">
+                <span>NEURAL LINK STABLE</span>
+                <span>SECURE CONNECTION</span>
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT PANEL -->
+        <aside class="side-panel">
+
+            <div class="panel-title">AI PROFILE</div>
+
+            <h2>ARC-X <span class="verified">◆</span></h2>
+
+            <p class="small-copy">
+                Adaptive Artificial Intelligence
+            </p>
+
+            <div class="profile-line">
+                <span>CREATOR</span>
+                <b>HAMZA TAIMOOR</b>
+            </div>
+
+            <div class="profile-line">
+                <span>MODE</span>
+                <b id="profileMode">FUN</b>
+            </div>
+
+            <div class="profile-line">
+                <span>MEMORY</span>
+                <b id="profileMemory">LOCAL</b>
+            </div>
+
+            <div class="panel-title spaced">
+                NEURAL ACTIVITY
+            </div>
+
+            <div class="mini-bars">
+                <i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i>
+            </div>
+
+            <p class="small-copy">
+                Choose your preferred communication channel.
+            </p>
+
+        </aside>
+
+    </section>
+
+
+    <!-- CHAT INTERFACE -->
+    <section class="interaction-panel">
+
+        <div class="interaction-heading">
+
+            <div>
+                <span class="live-dot"></span>
+                COMMUNICATION CHANNEL
+            </div>
+
+            <div class="channel-buttons">
+
+                <button id="typeModeBtn"
+                        class="channel-btn active">
+                    ⌨ TYPE
+                </button>
+
+                <button id="voiceModeBtn"
+                        class="channel-btn">
+                    ◖ VOICE
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div id="chatLog" class="chat-log">
+
+            <div class="message assistant-message">
+
+                <b>ARC-X</b>
+
+                <p>
+                    Systems online. I am ARC-X,
+                    created by Hamza Taimoor.
+                    How can I help you?
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <form id="chatForm" class="composer">
+
+            <input id="messageInput"
+                   type="text"
+                   placeholder="Message ARC-X..."
+                   autocomplete="off">
+
+            <button class="send-btn" type="submit">
+                SEND ↗
+            </button>
+
+        </form>
+
+
+        <div id="voiceStatus" class="voice-status">
+            VOICE CHANNEL STANDBY
+        </div>
+
+
+        <!-- IMAGE GENERATOR -->
+        <div id="imageComposer" class="image-composer hidden">
+
+            <input id="imagePrompt"
+                   placeholder="Describe your 2D image...">
+
+            <button id="generateImageBtn" class="send-btn">
+                GENERATE
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <footer class="footer">
+
+        <span>ARC-X © HAMZA TAIMOOR</span>
+
+        <span>PERSONAL AI SYSTEM</span>
+
+    </footer>
+
+</main>
+
+
+<div id="toast" class="toast"></div>
+
+</body>
+</html>
